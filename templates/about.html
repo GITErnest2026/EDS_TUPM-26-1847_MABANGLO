@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>About This Project</h2>
+<p><b>Topic:</b> AUT-03 GPS Drift Anomalies</p>
+
+<h3>Dataset Source</h3>
+<p>The data is sourced from Kaggle ("UAV Autonomous Navigation Dataset"). It contains simulated drone telemetry
+    including GPS, wind speed, and IMU data.</p>
+
+<h3>Processing Steps</h3>
+<ul>
+    <li><b>Filter:</b> Removed all rows where speed = 0 (stationary drone).</li>
+    <li><b>Clean:</b> Dropped rows with missing GPS or wind speed data.</li>
+    <li><b>Analysis:</b> Calculated drift distance using NumPy from the starting GPS coordinates.</li>
+</ul>
+
+<h3>Limitations</h3>
+<p>Because this dataset is simulated and does not contain a "true" reference GPS trajectory, drift is calculated
+    relative to the starting point rather than absolute satellite error.</p>
+{% endblock %}

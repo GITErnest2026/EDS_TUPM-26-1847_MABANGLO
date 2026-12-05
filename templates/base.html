@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AUT-03 UAV GPS Drift Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <header>
+        <!-- The onerror hides the broken image icon if TUP.png is missing -->
+        <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="Logo" onerror="this.style.display='none'">
+        <!-- Updated Title to match your Final Project -->
+        <h1>AUT-03: UAV GPS Drift Analysis</h1>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About / Methodology</a>
+
+        {% if current_user.is_authenticated %}
+        <!-- Protected Links for Logged-in Users -->
+        <a href="{{ url_for('dashboard') }}"><b>Research Dashboard</b></a>
+        <a href="{{ url_for('logout') }}">Sign Out</a>
+        {% else %}
+        <!-- Links for Logged-out Users -->
+        <a href="{{ url_for('login') }}">Sign In</a>
+        <a href="{{ url_for('register') }}">Sign Up</a>
+        {% endif %}
+    </nav>
+
+    <main>
+        <!-- Show Current User Email -->
+        {% if current_user.is_authenticated %}
+        <p style="color: #C2185B; font-weight: bold; text-align: right; margin-top: 0;">
+            Welcome, {{ current_user.email }}
+        </p>
+        {% endif %}
+
+        <!-- Style Flash Messages in Red -->
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for msg in messages %}
+        <p style="color: red; font-weight: bold; text-align: center;">{{ msg }}</p>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Updated Footer -->
+    <footer style="text-align: center; padding: 20px; color: #C2185B; font-weight: 600; margin-top: 40px;">
+        © 2026 AUT-03 Research Project | TUPM-26-1847 MABANGLO
+    </footer>
+
+</body>
+
+</html>

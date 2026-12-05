@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="logout-box">
+    <h2>Successfully Signed Out</h2>
+    <p>Your session has been securely ended.</p>
+    <a href="{{ url_for('login') }}">Click here to Sign In again</a>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Student List</h2>
+
+<!-- Only Admins see the Add Form -->
+{% if current_user.role == 'admin' %}
+<form method="POST" action="{{ url_for('add_student') }}" class="student-form">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <button type="submit" class="btn">Add Student</button>
+</form>
+{% endif %}
+
+<ul class="student-list">
+    {% for student in students %}
+    <li>
+        <strong>{{ student.full_name }}</strong> ({{ student.email }})
+        <!-- Only Admins see the Delete Link -->
+        {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('delete_student', id=student.id) }}" class="delete-link">Delete</a>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

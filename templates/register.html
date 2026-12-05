@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Register</h2>
+<form method="POST" class="auth-form">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.email.label }}<br>
+        {{ form.email(class_="input-field") }}<br>
+        <small style="color: #888;">{{ form.email.description }}</small>
+        {% for error in form.email.errors %}<span style="color: red; font-size: 14px; display: block;">[{{ error
+            }}]</span>{% endfor %}
+    </div>
+    <div>
+        {{ form.password.label }}<br>
+        {{ form.password(class_="input-field") }}
+        {% for error in form.password.errors %}<span style="color: red; font-size: 14px; display: block;">[{{ error
+            }}]</span>{% endfor %}
+    </div>
+    <div>
+        {{ form.role.label }}<br>
+        {{ form.role(class_="input-field") }}
+    </div>
+    <!-- Added auth-btn here -->
+    {{ form.submit(class_="btn auth-btn") }}
+</form>
+{% endblock %}

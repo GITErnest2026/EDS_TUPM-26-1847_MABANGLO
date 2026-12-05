@@ -1,0 +1,3 @@
+Initial Rows: 5000
+Dropped Rows: 0
+Final Rows: 5000

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>UAV GPS Drift Anomalies Dashboard</h2>
+<p><b>Topic:</b> AUT-03 | <b>Student:</b> MABANGLO</p>
+
+<form method="POST">
+    <button type="submit" class="btn btn-primary">Run Data Pipeline</button>
+</form>
+
+{% if stats %}
+<hr>
+<h3>Data Processing Summary</h3>
+<p><b>Unique Filter:</b> Excluded rows where speed = 0 (stationary)</p>
+<p><b>Cleaning Summary:</b> {{ stats['cleaning_summary'] }}</p>
+
+<h4>Cleaned Data Preview</h4>
+<!-- The |safe tag allows the HTML table to render properly -->
+{{ stats['data_preview'] | safe }}
+
+<hr>
+<h3>Statistical Results</h3>
+<ul>
+    <li><b>Mean Drift:</b> {{ stats['stats']['Mean Drift'] }} m</li>
+    <li><b>Median Drift:</b> {{ stats['stats']['Median Drift'] }} m</li>
+    <li><b>Variance:</b> {{ stats['stats']['Variance'] }}</li>
+    <li><b>Std Dev:</b> {{ stats['stats']['Std Dev'] }} m</li>
+</ul>
+
+<h3>3 Static Graphs</h3>
+<img src="{{ url_for('output_files', filename='static/graph1.png') }}" width="300">
+<img src="{{ url_for('output_files', filename='static/graph2.png') }}" width="300">
+<img src="{{ url_for('output_files', filename='static/graph3.png') }}" width="300">
+
+<h3>2 Data Animations</h3>
+<iframe src="{{ url_for('output_files', filename='animations/anim1.html') }}" width="400" height="300"></iframe>
+<iframe src="{{ url_for('output_files', filename='animations/anim2.html') }}" width="400" height="300"></iframe>
+
+<hr>
+<h3>Engineering Finding</h3>
+<p>
+    The UAV shows a mean positional drift of {{ stats['stats']['Mean Drift'] }} meters.
+    The graphs show how wind speed affects this drift, and the animations reveal how the flight path evolves over time.
+</p>
+{% endif %}
+{% endblock %}

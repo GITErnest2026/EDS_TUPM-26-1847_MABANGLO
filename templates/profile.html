@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Profile</h2>
+
+<div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
+    <!-- Display the uploaded image -->
+    <img src="{{ url_for('static', filename='uploads/' + image_file) }}" alt="Profile Picture"
+        style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #FF4081;">
+
+    <div>
+        <h3 style="margin: 0;">{{ current_user.display_name or current_user.email }}</h3>
+        <p style="margin: 5px 0 0 0; color: #666;">Role: <strong>{{ current_user.role|capitalize }}</strong></p>
+    </div>
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.display_name.label }}<br>
+        {{ form.display_name(class_="input-field", placeholder="Enter a new display name") }}
+    </div>
+    <div>
+        {{ form.picture.label }}<br>
+        {{ form.picture(class_="input-field") }}
+        {% for error in form.picture.errors %}<span style="color: red; font-size: 14px; display: block;">[{{ error
+            }}]</span>{% endfor %}
+    </div>
+    {{ form.submit(class_="btn") }}
+</form>
+{% endblock %}
